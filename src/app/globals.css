@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Short viewports (e.g. iPhone SE, landscape): trim secondary hero copy. */
+@custom-variant short (@media (max-height: 700px));
+
 /*
  * Design tokens. Keep in step with brand.colors in src/config/brand.ts.
  * Contrast on ink (#0b0a10): cream 16:1, cream-muted 11:1, gold 7.6:1.
@@ -30,6 +33,54 @@
   --text-display-md--line-height: 1.1;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-word-rise: word-rise 0.9s var(--ease-out-soft) both;
+  --animate-sheen: sheen 7s ease-in-out infinite;
+  --animate-dust: dust 18s linear infinite;
+
+  @keyframes word-rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Light sweeping across the glass. Idle most of the cycle. */
+  @keyframes sheen {
+    0%,
+    55% {
+      transform: translateX(-120%) skewX(-18deg);
+    }
+    85%,
+    100% {
+      transform: translateX(220%) skewX(-18deg);
+    }
+  }
+
+  /* Gold dust drifting upward with a slight sideways wander. */
+  @keyframes dust {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    15% {
+      opacity: var(--dust-opacity, 0.7);
+    }
+    50% {
+      transform: translate3d(var(--dust-x, 12px), -45vh, 0);
+    }
+    85% {
+      opacity: var(--dust-opacity, 0.7);
+    }
+    100% {
+      transform: translate3d(0, -90vh, 0);
+      opacity: 0;
+    }
+  }
 }
 
 @utility container-page {

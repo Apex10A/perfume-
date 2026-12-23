@@ -1,46 +1,40 @@
+import { GoldDust } from "@/components/hero/GoldDust";
+import { Hero, type HeroScene } from "@/components/hero/Hero";
+import { WordReveal } from "@/components/hero/WordReveal";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Bottle } from "@/components/ui/Bottle";
-import { ButtonLink } from "@/components/ui/Button";
 import { brand } from "@/config/brand";
 import { discoverySet, getFamily, getProduct, products, vialImage } from "@/config/products";
 import { formatPrice } from "@/lib/format";
 
 /*
- * Step 2: static layout. Each section is a placeholder that later steps
- * replace with its animated component (Hero → Step 3, grid → Step 4, …).
+ * Home page. Sections not yet animated are static placeholders that later
+ * steps replace (grid → Step 4, quiz → Step 6, discovery → Step 7).
  */
 export default function Home() {
-  const heroProduct = getProduct(brand.hero.sequence[0])!;
+  const heroScenes: HeroScene[] = brand.hero.sequence.map((id) => {
+    const p = getProduct(id)!;
+    return {
+      id: p.id,
+      name: p.name,
+      family: getFamily(p.family).label,
+      accent: p.accent,
+      bottle: p.images.bottle,
+      alt: p.images.alt,
+    };
+  });
 
   return (
     <>
-      {/* HERO (animated in Step 3) */}
-      <section aria-labelledby="hero-title" className="relative flex min-h-svh items-center overflow-hidden pt-16">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_55%,var(--color-indigo-bright)_0%,var(--color-indigo-deep)_45%,transparent_80%)] opacity-70"
-        />
-        <div className="container-page grid items-center gap-6 py-10 md:grid-cols-2 md:gap-12">
-          <div className="order-2 text-center md:order-1 md:text-left">
-            <p className="eyebrow mb-4">{brand.name}</p>
-            <h1 id="hero-title" className="text-display-xl text-cream">
-              {brand.hero.headline}
-            </h1>
-            <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-cream-muted md:mx-0 md:text-lg">
-              {brand.hero.subline}
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
-              <ButtonLink href="#quiz">{brand.hero.cta}</ButtonLink>
-              <ButtonLink href="#collection" variant="ghost">
-                Shop the collection
-              </ButtonLink>
-            </div>
-          </div>
-          <div className="order-1 mx-auto w-52 sm:w-64 md:order-2 md:w-80">
-            <Bottle src={heroProduct.images.bottle} alt={heroProduct.images.alt} width={320} eager />
-          </div>
-        </div>
-      </section>
+      <Hero
+        scenes={heroScenes}
+        eyebrow={brand.name}
+        headline={<WordReveal text={brand.hero.headline} />}
+        subline={brand.hero.subline}
+        cta={{ href: "#quiz", label: brand.hero.cta }}
+        secondaryCta={{ href: "#collection", label: brand.hero.secondaryCta }}
+        particles={<GoldDust />}
+      />
 
       {/* COLLECTION (grid + filter in Step 4) */}
       <section id="collection" aria-labelledby="collection-title" className="py-24 md:py-32">

@@ -39,6 +39,7 @@ export const brand = {
     headline: "Scents with a story.",
     subline: "Perfumes, oils and mists blended for warm nights and bright Lagos mornings.",
     cta: "Find your scent",
+    secondaryCta: "Shop the collection",
     /** Product ids the hero bottle cycles through as you scroll. */
     sequence: ["harmattan-oud", "lagos-nights", "zobo-rose", "eko-citrus"],
   },
