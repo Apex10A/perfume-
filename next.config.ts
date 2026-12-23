@@ -2,11 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Real bottle photos (PNG/WebP cut-outs) get served as AVIF/WebP.
+    // Placeholder SVGs are served as-is by next/image automatically.
     formats: ["image/avif", "image/webp"],
-    // Placeholder bottles are local SVGs we author ourselves.
-    dangerouslyAllowSVG: true,
-    contentDispositionType: "inline",
-    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   turbopack: {
     rules: {

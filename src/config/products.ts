@@ -302,3 +302,6 @@ export const discoverySet: DiscoverySet = {
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 
 export const getFamily = (id: Family) => families.find((f) => f.id === id)!;
+
+/** Sample vial image for one scent in the discovery set fan. */
+export const vialImage = (id: string) => `/images/bottles/vial-${id}.svg`;

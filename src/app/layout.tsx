@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { brand } from "@/config/brand";
 import "./globals.css";
@@ -31,9 +34,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} antialiased`}>
-      <body className="min-h-dvh bg-ink text-cream font-sans">
-        <MotionProvider>{children}</MotionProvider>
+    <html lang="en" id="top" className={`${display.variable} ${sans.variable} antialiased`}>
+      <body className="min-h-dvh bg-ink font-sans text-cream">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:text-ink"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <ScrollProgress />
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
