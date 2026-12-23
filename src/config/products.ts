@@ -1,324 +1,209 @@
-import type { DiscoverySet, Family, FamilyInfo, Product, ProductType } from "@/types/product";
+import type { DiscoverySet, Family, FamilyInfo, Product } from "@/types/product";
 
 /**
- * Product catalogue. All scents, names and prices are fictional demo data.
- * To load a reseller's stock, replace this array (and the images in
- * /public/images/bottles) and nothing else needs to change.
+ * The catalogue. All scents, names and prices are fictional demo data.
+ * To load a reseller's stock, replace this array and the bottle images in
+ * /public/images/bottles; nothing else needs to change.
+ *
+ * Bottle images: transparent cut-out WebP once the owner adds them
+ * (e.g. /images/bottles/lagos-nights.webp). Until then each product points
+ * at a placeholder SVG with the same silhouette and its own liquid colour.
  */
 
 const bottle = (id: string) => `/images/bottles/${id}.svg`;
 
 export const families: FamilyInfo[] = [
-  { id: "woody", label: "Woody", color: "#8a5a34" },
-  { id: "floral", label: "Floral", color: "#c8587a" },
-  { id: "fresh", label: "Fresh", color: "#d9c35a" },
-  { id: "sweet", label: "Sweet", color: "#d08a3c" },
-  { id: "spicy", label: "Spicy", color: "#b8432f" },
-  { id: "musk", label: "Musk", color: "#d8cfc2" },
+  { id: "woody", label: "Woody" },
+  { id: "amber", label: "Amber" },
+  { id: "floral", label: "Floral" },
+  { id: "fresh", label: "Fresh" },
+  { id: "musk", label: "Musk" },
+  { id: "spicy", label: "Spicy" },
+  { id: "tropical", label: "Tropical" },
+  { id: "dark", label: "Dark" },
 ];
 
 export const products: Product[] = [
   {
     id: "harmattan-oud",
+    number: "01",
     name: "Harmattan Oud",
     family: "woody",
-    tagline: "Smoke on a dry desert wind.",
-    mood: "Bold",
+    notes: "Pepper, smoked oud, amber",
     description:
-      "A dry, smoky oud for cool harmattan evenings: resinous woods warmed by saffron and a trail of incense.",
+      "Dry wind, warm smoke. Black pepper opens onto a smoked oud heart that settles into soft amber by evening.",
+    topNotes: [{ name: "Pepper", description: "Bright, dry and a little sharp." }],
+    heartNotes: [{ name: "Smoked oud", description: "Resinous wood over a slow fire." }],
+    baseNotes: [{ name: "Amber", description: "Warm, golden and close to the skin." }],
+    mood: "Bold",
     strength: 3,
     occasions: ["evening", "special"],
-    topNotes: [
-      { name: "Saffron", color: "#d9862b" },
-      { name: "Black pepper", color: "#3b3330" },
-    ],
-    heartNotes: [
-      { name: "Oud wood", color: "#5a3a22" },
-      { name: "Frankincense", color: "#b9a789" },
-    ],
-    baseNotes: [
-      { name: "Smoked cedar", color: "#6b4a33" },
-      { name: "Leather", color: "#4a2f22" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 45000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 75000 },
+      { label: "50ml", ml: 50, type: "edp", price: 45000 },
+      { label: "100ml", ml: 100, type: "edp", price: 75000 },
     ],
-    images: {
-      bottle: bottle("harmattan-oud"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with smoky brown liquid",
-    },
-    accent: "#8a5a34",
-    liquid: "#6b4226",
+    image: { src: bottle("harmattan-oud"), alt: "Glass perfume bottle filled with burnt-orange liquid" },
+    liquid: "#e8892b",
   },
   {
     id: "lagos-nights",
+    number: "02",
     name: "Lagos Nights",
-    family: "sweet",
-    tagline: "Warm amber after the city lights come on.",
-    mood: "Warm",
+    family: "amber",
+    notes: "Bergamot, cacao, vanilla",
     description:
-      "Golden amber and soft vanilla over a hint of tonka. Close to the skin, sweet and easy to love.",
+      "The city after dark. A flash of bergamot, then cacao and soft vanilla that stay warm long after the lights come on.",
+    topNotes: [{ name: "Bergamot", description: "A bright citrus flash, gone in minutes." }],
+    heartNotes: [{ name: "Cacao", description: "Dark, dry and gently bitter." }],
+    baseNotes: [{ name: "Vanilla", description: "Soft and warm, the part that stays." }],
+    mood: "Warm",
     strength: 2,
     occasions: ["evening", "everyday"],
-    topNotes: [
-      { name: "Mandarin", color: "#f0a03c" },
-      { name: "Pink pepper", color: "#d9707a" },
-    ],
-    heartNotes: [
-      { name: "Amber", color: "#d08a3c" },
-      { name: "Orange blossom", color: "#f3e2c0" },
-    ],
-    baseNotes: [
-      { name: "Vanilla", color: "#ecd6a8" },
-      { name: "Tonka bean", color: "#7a5230" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 38000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 62000 },
+      { label: "50ml", ml: 50, type: "edp", price: 38000 },
+      { label: "100ml", ml: 100, type: "edp", price: 62000 },
     ],
-    images: {
-      bottle: bottle("lagos-nights"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with deep amber liquid",
-    },
-    accent: "#c27a2c",
-    liquid: "#c8802f",
+    image: { src: bottle("lagos-nights"), alt: "Glass perfume bottle filled with golden amber liquid" },
+    liquid: "#d4a24a",
   },
   {
     id: "zobo-rose",
+    number: "03",
     name: "Zobo Rose",
     family: "floral",
-    tagline: "Rose petals steeped in hibiscus.",
-    mood: "Sweet",
+    notes: "Hibiscus, rose, musk",
     description:
-      "A juicy rose softened by hibiscus and red berries, with a light musk underneath. Romantic, never heavy.",
+      "Rose petals steeped like zobo. Tart hibiscus, a full rose heart and a clean musk that keeps it light.",
+    topNotes: [{ name: "Hibiscus", description: "Tart, red and juicy." }],
+    heartNotes: [{ name: "Rose", description: "Full petals, fresh rather than powdery." }],
+    baseNotes: [{ name: "Musk", description: "Clean skin, soft and quiet." }],
+    mood: "Romantic",
     strength: 2,
     occasions: ["everyday", "special"],
-    topNotes: [
-      { name: "Hibiscus", color: "#a3204a" },
-      { name: "Red berries", color: "#c2304a" },
-    ],
-    heartNotes: [
-      { name: "Rose", color: "#e07a96" },
-      { name: "Peony", color: "#f2a7bb" },
-    ],
-    baseNotes: [
-      { name: "White musk", color: "#eee6dc" },
-      { name: "Cashmere wood", color: "#b58e6c" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 32000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 55000 },
+      { label: "50ml", ml: 50, type: "edp", price: 32000 },
+      { label: "100ml", ml: 100, type: "edp", price: 55000 },
     ],
-    images: {
-      bottle: bottle("zobo-rose"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with rose pink liquid",
-    },
-    accent: "#c8587a",
-    liquid: "#d9668a",
+    image: { src: bottle("zobo-rose"), alt: "Glass perfume bottle filled with deep rose-pink liquid" },
+    liquid: "#c8546f",
   },
   {
     id: "eko-citrus",
+    number: "04",
     name: "Eko Citrus",
     family: "fresh",
-    tagline: "A bright morning on the lagoon.",
-    mood: "Light",
+    notes: "Lemon peel, mandarin, ginger",
     description:
-      "Sparkling lime and grapefruit over green tea and clean vetiver. Fresh enough for the hottest afternoon.",
+      "A bright morning on the lagoon. Lemon peel and mandarin with a clean snap of ginger. Easy in the heat.",
+    topNotes: [{ name: "Lemon peel", description: "Zesty and sparkling." }],
+    heartNotes: [{ name: "Mandarin", description: "Sweet, round citrus." }],
+    baseNotes: [{ name: "Ginger", description: "A clean, warm snap underneath." }],
+    mood: "Light",
     strength: 1,
     occasions: ["everyday", "work"],
-    topNotes: [
-      { name: "Lime", color: "#a8c94a" },
-      { name: "Grapefruit", color: "#f08a6a" },
-    ],
-    heartNotes: [
-      { name: "Green tea", color: "#8fae6a" },
-      { name: "Neroli", color: "#f5e3b5" },
-    ],
-    baseNotes: [
-      { name: "Vetiver", color: "#6f7a4a" },
-      { name: "Clean musk", color: "#e8e2d8" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 28000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 48000 },
-      { label: "100ml Body mist", ml: 100, type: "mist", price: 15000 },
+      { label: "50ml", ml: 50, type: "edp", price: 28000 },
+      { label: "100ml", ml: 100, type: "edp", price: 48000 },
     ],
-    images: {
-      bottle: bottle("eko-citrus"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with pale gold liquid",
-    },
-    accent: "#d9c35a",
-    liquid: "#e6d27a",
+    image: { src: bottle("eko-citrus"), alt: "Glass perfume bottle filled with fresh green liquid" },
+    liquid: "#8fbf5a",
   },
   {
     id: "sahara-musk",
+    number: "05",
     name: "Sahara Musk",
     family: "musk",
-    tagline: "Clean skin, warm sand.",
-    mood: "Clean",
+    notes: "Soft musk, cedar, linen",
     description:
-      "A soft, rich perfume oil of white musk and sandalwood. Long-lasting and close to the skin: a few drops last all day.",
-    strength: 2,
+      "A rich perfume oil that wears like clean linen in the sun. Soft musk over pale cedar. A few drops last all day.",
+    topNotes: [{ name: "Linen", description: "Fresh laundry, sun-dried." }],
+    heartNotes: [{ name: "Soft musk", description: "Warm skin, barely there." }],
+    baseNotes: [{ name: "Cedar", description: "Pale, dry wood." }],
+    mood: "Clean",
+    strength: 1,
     occasions: ["everyday", "work"],
-    topNotes: [
-      { name: "Aldehydes", color: "#f4f1ea" },
-      { name: "Pear", color: "#d8d58a" },
-    ],
-    heartNotes: [
-      { name: "White musk", color: "#eee6dc" },
-      { name: "Iris", color: "#b8a7c9" },
-    ],
-    baseNotes: [
-      { name: "Sandalwood", color: "#c49a6c" },
-      { name: "Ambrette", color: "#d9c7a5" },
-    ],
-    sizes: [{ label: "30ml Perfume oil", ml: 30, type: "oil", price: 22000 }],
-    images: {
-      bottle: bottle("sahara-musk"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with soft cream liquid",
-    },
-    accent: "#cdbfa8",
-    liquid: "#e5d9c3",
+    sizes: [{ label: "30ml oil", ml: 30, type: "oil", price: 22000 }],
+    image: { src: bottle("sahara-musk"), alt: "Glass perfume bottle filled with soft sand-coloured oil" },
+    liquid: "#c9b8a6",
   },
   {
     id: "ankara-spice",
+    number: "06",
     name: "Ankara Spice",
     family: "spicy",
-    tagline: "Bold prints, bolder spice.",
-    mood: "Spicy",
+    notes: "Cinnamon, pepper, tonka",
     description:
-      "Cinnamon and alligator pepper wrapped around a warm heart of clove and dark woods. Confident and colourful.",
+      "Bold prints, bolder spice. Cinnamon and pepper wrapped around a warm, almost sweet tonka base.",
+    topNotes: [{ name: "Pepper", description: "Hot and lively." }],
+    heartNotes: [{ name: "Cinnamon", description: "Sweet bark, warm and rich." }],
+    baseNotes: [{ name: "Tonka", description: "Almond, hay and a little caramel." }],
+    mood: "Spicy",
     strength: 3,
     occasions: ["evening", "special"],
-    topNotes: [
-      { name: "Alligator pepper", color: "#9a3b26" },
-      { name: "Blood orange", color: "#d8502e" },
-    ],
-    heartNotes: [
-      { name: "Cinnamon", color: "#a5562d" },
-      { name: "Clove", color: "#5c3324" },
-    ],
-    baseNotes: [
-      { name: "Patchouli", color: "#4d3b2a" },
-      { name: "Benzoin", color: "#b07a3e" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 35000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 58000 },
+      { label: "50ml", ml: 50, type: "edp", price: 35000 },
+      { label: "100ml", ml: 100, type: "edp", price: 58000 },
     ],
-    images: {
-      bottle: bottle("ankara-spice"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with deep red-orange liquid",
-    },
-    accent: "#b8432f",
-    liquid: "#b5452a",
+    image: { src: bottle("ankara-spice"), alt: "Glass perfume bottle filled with terracotta-coloured liquid" },
+    liquid: "#d9825b",
   },
   {
     id: "calabar-coconut",
+    number: "07",
     name: "Calabar Coconut",
-    family: "fresh",
-    tagline: "Sea breeze and sun-warmed coconut.",
-    mood: "Summery",
+    family: "tropical",
+    notes: "Coconut, frangipani, sand",
     description:
-      "Creamy coconut and frangipani lifted by a salty sea breeze. A holiday in a bottle.",
+      "Sea breeze and sun-warmed coconut. Creamy frangipani and a dry, salty-sand finish. A holiday in a bottle.",
+    topNotes: [{ name: "Coconut", description: "Creamy and sun-warmed." }],
+    heartNotes: [{ name: "Frangipani", description: "Lush, tropical white flowers." }],
+    baseNotes: [{ name: "Sand", description: "Dry, mineral and faintly salty." }],
+    mood: "Summery",
     strength: 1,
     occasions: ["everyday"],
-    topNotes: [
-      { name: "Sea salt", color: "#9cc7c9" },
-      { name: "Bergamot", color: "#c9d46a" },
-    ],
-    heartNotes: [
-      { name: "Coconut milk", color: "#f5efe3" },
-      { name: "Frangipani", color: "#f5d98a" },
-    ],
-    baseNotes: [
-      { name: "Driftwood", color: "#a3907a" },
-      { name: "Soft vanilla", color: "#ecd6a8" },
-    ],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 26000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 44000 },
-      { label: "100ml Body mist", ml: 100, type: "mist", price: 14000 },
+      { label: "50ml", ml: 50, type: "edp", price: 26000 },
+      { label: "100ml", ml: 100, type: "edp", price: 44000 },
     ],
-    images: {
-      bottle: bottle("calabar-coconut"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with pale aqua liquid",
-    },
-    accent: "#5fa8a3",
-    liquid: "#9fd3cc",
+    image: { src: bottle("calabar-coconut"), alt: "Glass perfume bottle filled with sea-green liquid" },
+    liquid: "#6fb7b0",
   },
   {
     id: "midnight-kola",
+    number: "08",
     name: "Midnight Kola",
-    family: "woody",
-    tagline: "Dark, bitter, unforgettable.",
-    mood: "Intense",
+    family: "dark",
+    notes: "Kola nut, leather, smoke",
     description:
-      "Bitter kola nut and dark leather over black woods and tobacco leaf. Our deepest, longest-lasting scent.",
+      "Dark, bitter, unforgettable. Bitter kola nut, worn leather and a thread of smoke. Our deepest scent.",
+    topNotes: [{ name: "Kola nut", description: "Bitter, dry and a little green." }],
+    heartNotes: [{ name: "Leather", description: "Worn, soft and dark." }],
+    baseNotes: [{ name: "Smoke", description: "A thin thread that lingers." }],
+    mood: "Intense",
     strength: 3,
-    occasions: ["evening", "special"],
-    topNotes: [
-      { name: "Kola nut", color: "#8a3f2a" },
-      { name: "Cardamom", color: "#7a8a4a" },
-    ],
-    heartNotes: [
-      { name: "Leather", color: "#4a2f22" },
-      { name: "Tobacco leaf", color: "#6b4a2a" },
-    ],
-    baseNotes: [
-      { name: "Black woods", color: "#2a211c" },
-      { name: "Labdanum", color: "#5a3a22" },
-    ],
+    occasions: ["evening"],
     sizes: [
-      { label: "50ml EDP", ml: 50, type: "edp", price: 48000 },
-      { label: "100ml EDP", ml: 100, type: "edp", price: 80000 },
+      { label: "50ml", ml: 50, type: "edp", price: 48000 },
+      { label: "100ml", ml: 100, type: "edp", price: 80000 },
     ],
-    images: {
-      bottle: bottle("midnight-kola"),
-      alt: "Faceted glass perfume bottle with a gold cap, filled with deep green-black liquid",
-    },
-    accent: "#3f5a3a",
-    liquid: "#2e3d2a",
+    image: { src: bottle("midnight-kola"), alt: "Glass perfume bottle filled with violet liquid" },
+    liquid: "#8e7cc3",
   },
 ];
 
 export const discoverySet: DiscoverySet = {
-  id: "discovery-set",
   name: "Discovery set",
-  tagline: "Try five before you choose one.",
-  description:
-    "Five 5ml decants of our best-loved scents. Wear each for a day and find the one that feels like yours.",
+  heading: "Not sure yet? Try five.",
+  copy: "Five 5ml vials of our best-loved scents. Wear one a day and find the one that feels like yours.",
   vialCount: 5,
   vialMl: 5,
   price: 15000,
-  includes: ["harmattan-oud", "lagos-nights", "zobo-rose", "eko-citrus", "ankara-spice"],
-  images: {
-    vial: "/images/bottles/discovery-vial.svg",
-    alt: "Small glass sample vial with a gold cap",
-  },
+  includes: ["harmattan-oud", "lagos-nights", "zobo-rose", "eko-citrus", "calabar-coconut"],
 };
 
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 
-export const getFamily = (id: Family) => families.find((f) => f.id === id)!;
+export const familyLabel = (id: Family) => families.find((f) => f.id === id)?.label ?? id;
 
-/** Sample vial image for one scent in the discovery set fan. */
-export const vialImage = (id: string) => `/images/bottles/vial-${id}.svg`;
-
-/** How each product type is named on cards and size selectors. */
-export const productTypeLabels: Record<ProductType, string> = {
-  edp: "Eau de parfum",
-  oil: "Perfume oil",
-  mist: "Body mist",
-};
-
-/** Scent pyramid layer labels, in reveal order (top → heart → base). */
-export const noteLayers = [
-  { key: "topNotes", label: "Top notes", hint: "The first impression, first 15 minutes" },
-  { key: "heartNotes", label: "Heart notes", hint: "The character, after about 30 minutes" },
-  { key: "baseNotes", label: "Base notes", hint: "What lingers on skin for hours" },
-] as const;
-
-/** Labels for the strength meter (index = strength - 1). */
-export const strengthLabels = ["Light", "Moderate", "Intense"] as const;
+/** Lowest price across a product's sizes. */
+export const fromPrice = (p: Product) => Math.min(...p.sizes.map((s) => s.price));

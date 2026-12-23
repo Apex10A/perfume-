@@ -11,7 +11,7 @@ export function scoreProduct(p: Product, a: QuizAnswers) {
   let score = 0;
   if (p.occasions.includes(a.occasion)) score += W.occasion;
   const familyRank = a.mood.indexOf(p.family);
-  if (familyRank >= 0) score += W.family - familyRank;
+  if (familyRank >= 0) score += W.family - W.familyOrderPenalty * familyRank;
   score += W.strength - W.strengthPenalty * Math.abs(p.strength - a.strength);
   return score;
 }

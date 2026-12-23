@@ -1,67 +1,81 @@
 /**
- * Brand details. Everything a reseller would change lives here:
- * swap these values to re-skin the template for a real shop.
+ * Brand details and design tokens. Everything a reseller would change lives
+ * here; swap these values to re-skin the template for a real shop.
  */
 export const brand = {
-  name: "Ọsun Fragrance House",
-  shortName: "Ọsun",
-  tagline: "Scents with a story.",
-  description:
-    "Hand-blended perfumes, oils and mists from a fictional Nigerian fragrance house.",
+  name: "Osun House",
+  description: "A fictional Nigerian fragrance house. Eight scents, printed like a magazine.",
 
   /** International format, digits only, no "+" (used for wa.me links). Placeholder. */
   whatsappNumber: "2348000000000",
-  /** How the number is shown on screen. */
+  /** How the number is printed on the page. */
   whatsappDisplay: "+234 800 000 0000",
-  /** Opening line of every WhatsApp order message. */
-  orderGreeting: "Hello! I'd like to order from the website:",
+  /** First line of every WhatsApp order message. */
+  orderGreeting: "Hello Osun House, I'd like to order:",
 
   hours: [
-    { days: "Monday – Friday", time: "9:00am – 7:00pm" },
-    { days: "Saturday", time: "10:00am – 5:00pm" },
-    { days: "Sunday", time: "Orders by WhatsApp only" },
+    { days: "Mon – Fri", time: "9am – 7pm" },
+    { days: "Sat", time: "10am – 5pm" },
+    { days: "Sun", time: "WhatsApp only" },
   ],
 
-  delivery: [
-    "Same-day delivery within Lagos for orders before 1pm.",
-    "Nationwide delivery in 2–4 working days.",
-    "Pay on delivery available in Lagos and Abuja.",
-  ],
+  footerNote: "Demo website. Brand, products and images are fictional.",
 
-  location: "Lagos, Nigeria",
-  currency: "NGN",
+  /** Price formatting: ₦45,000. */
   locale: "en-NG",
+  currency: "NGN",
 
-  footerNote:
-    "Demo website. Brand, products and images are fictional and AI-generated.",
+  /** The scent the page opens on (hero, masthead counter, notes). */
+  featuredDefault: "lagos-nights",
+} as const;
 
+/** Main navigation; anchors match section ids on the page. */
+export const nav = [
+  { href: "#index", label: "Index" },
+  { href: "#notes", label: "Notes" },
+  { href: "#quiz", label: "Find your scent" },
+  { href: "#discovery", label: "Discovery set" },
+] as const;
+
+/** Section copy. */
+export const copy = {
   hero: {
-    headline: "Scents with a story.",
-    subline: "Perfumes, oils and mists blended for warm nights and bright Lagos mornings.",
-    cta: "Find your scent",
-    secondaryCta: "Shop the collection",
-    /** Product ids the hero bottle cycles through as you scroll. */
-    sequence: ["harmattan-oud", "lagos-nights", "zobo-rose", "eko-citrus"],
+    orderLabel: "Order on WhatsApp",
   },
-
-  colors: {
-    ink: "#0b0a10",
-    inkSoft: "#15131d",
-    indigo: "#1f1a4d",
-    indigoDeep: "#130f33",
-    gold: "#c9973f",
-    goldBright: "#e3b964",
-    cream: "#f3e9d7",
-    creamMuted: "#c9bfae",
+  index: {
+    title: "The index",
+    aside: "Eight scents, each made in small batches. Tap a row to see the bottle.",
+    orderLabel: "Order",
+  },
+  notes: {
+    title: "How a scent unfolds",
+    layers: [
+      { key: "topNotes", label: "Top", when: "First minutes" },
+      { key: "heartNotes", label: "Heart", when: "The first hours" },
+      { key: "baseNotes", label: "Base", when: "What stays" },
+    ],
+  },
+  quiz: {
+    title: "Find your scent",
+    suggestion: "We suggest",
+    orderLabel: "Order on WhatsApp",
+    restart: "Start again",
+  },
+  discovery: {
+    orderLabel: "Order the set",
   },
 } as const;
 
-export type Brand = typeof brand;
-
-/** In-page navigation. Anchors match section ids on the home page. */
-/** Main navigation. Root-relative so the links also work from product pages. */
-export const nav = [
-  { href: "/#collection", label: "Collection" },
-  { href: "/#quiz", label: "Find your scent" },
-  { href: "/#discovery", label: "Discovery set" },
-] as const;
+/**
+ * Design tokens. Mirrored as CSS variables in src/app/globals.css (@theme).
+ * No accent colour: colour comes only from the bottle liquids.
+ */
+export const tokens = {
+  paper: "#f5f1e8",
+  ink: "#15130f",
+  muted: "#4a463c",
+  rule: "#c9c2b0",
+  dark: "#15130f",
+  onDark: "#f5f1e8",
+  mutedOnDark: "#b9b2a0",
+} as const;

@@ -1,57 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { Inter, Playfair_Display } from "next/font/google";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { brand } from "@/config/brand";
+import { brand, tokens } from "@/config/brand";
 import "./globals.css";
 
-// `subsets` only controls preloading: every unicode range (including the
-// "vietnamese" one that carries Ọ and other Yoruba dotted letters) stays in
-// the CSS and downloads on demand. Preloading just "latin" keeps the hero
-// image from competing with font files. Only the weights the design uses.
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
+// Display: Playfair Display 400, with italic for emphasis.
+// `subsets` only controls preloading; other character ranges still load on demand.
+const display = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
+// Body and UI: Inter 400 and 500.
 const sans = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${brand.name} · ${brand.tagline}`,
+  title: brand.name,
   description: brand.description,
 };
 
 export const viewport: Viewport = {
-  themeColor: brand.colors.ink,
-  colorScheme: "dark",
+  themeColor: tokens.paper,
+  colorScheme: "light",
 };
 
-export default function RootLayout({ children, modal }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" id="top" className={`${display.variable} ${sans.variable} antialiased`}>
-      <body className="min-h-dvh bg-ink font-sans text-cream">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-70 focus:rounded-full focus:bg-gold focus:px-5 focus:py-3 focus:text-ink"
-        >
-          Skip to content
-        </a>
-        <MotionProvider>
-          <ScrollProgress />
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-          {modal}
-        </MotionProvider>
+    <html lang="en" className={`${display.variable} ${sans.variable} antialiased`}>
+      <body className="min-h-dvh bg-paper font-sans text-ink">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

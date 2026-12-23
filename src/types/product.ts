@@ -1,69 +1,67 @@
-export type Family = "woody" | "floral" | "fresh" | "sweet" | "spicy" | "musk";
+export type Family = "woody" | "amber" | "floral" | "fresh" | "musk" | "spicy" | "tropical" | "dark";
 
 export type ProductType = "edp" | "oil" | "mist";
 
 /** 1 = light, 2 = moderate, 3 = intense */
 export type Strength = 1 | 2 | 3;
 
+export type Occasion = "everyday" | "work" | "evening" | "special";
+
 export type Note = {
+  /** Shown in serif in the Notes section, e.g. "Bergamot". */
   name: string;
-  /** Colour for the small blob shown next to the note in the scent pyramid. */
-  color: string;
+  /** One line describing how it smells. */
+  description: string;
 };
 
 export type Size = {
-  /** Shown on the size selector, e.g. "50ml EDP" */
+  /** Shown in order links and messages, e.g. "50ml" or "30ml oil". */
   label: string;
   ml: number;
   type: ProductType;
-  /** Price in naira (whole naira, no kobo). */
+  /** Price in whole naira. */
   price: number;
 };
 
 export type Product = {
   id: string;
+  /** Index number as printed, e.g. "01". */
+  number: string;
   name: string;
   family: Family;
-  tagline: string;
-  mood: string;
+  /** Short notes line for the index, e.g. "Pepper, smoked oud, amber". */
+  notes: string;
+  /** Two or three sentences for the hero description column. */
   description: string;
-  strength: Strength;
-  /** Occasions this scent suits; used by the quiz. */
-  occasions: Occasion[];
   topNotes: Note[];
   heartNotes: Note[];
   baseNotes: Note[];
+  mood: string;
+  /** Used by the quiz only. */
+  strength: Strength;
+  occasions: Occasion[];
   sizes: Size[];
-  images: {
-    bottle: string;
+  image: {
+    /** Transparent cut-out WebP when available; SVG placeholder until then. */
+    src: string;
     alt: string;
   };
-  /** Main accent: card glow, hero background, pyramid accents. */
-  accent: string;
-  /** Liquid colour used by the placeholder bottle. */
+  /** Liquid colour: the only colour in the UI. */
   liquid: string;
-};
-
-export type Occasion = "everyday" | "work" | "evening" | "special";
-
-export type DiscoverySet = {
-  id: string;
-  name: string;
-  tagline: string;
-  description: string;
-  vialCount: number;
-  vialMl: number;
-  price: number;
-  /** Product ids included in the set. */
-  includes: string[];
-  images: {
-    vial: string;
-    alt: string;
-  };
 };
 
 export type FamilyInfo = {
   id: Family;
   label: string;
-  color: string;
+};
+
+export type DiscoverySet = {
+  name: string;
+  heading: string;
+  copy: string;
+  vialCount: number;
+  vialMl: number;
+  price: number;
+  /** Product ids whose liquids colour the five vials. */
+  includes: string[];
 };

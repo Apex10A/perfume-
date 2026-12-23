@@ -1,79 +1,32 @@
-import { Suspense } from "react";
-import { Collection } from "@/components/collection/Collection";
-import { DiscoveryBanner } from "@/components/discovery/DiscoveryBanner";
-import { GoldDust } from "@/components/hero/GoldDust";
-import { Hero, type HeroScene } from "@/components/hero/Hero";
-import { WordReveal } from "@/components/hero/WordReveal";
-import { ScentQuiz } from "@/components/quiz/ScentQuiz";
 import { brand } from "@/config/brand";
-import { moodQuestion, occasionQuestion, quiz, strengthQuestion } from "@/config/quiz";
-import { discoverySet, families, getFamily, getProduct, productTypeLabels, products, vialImage } from "@/config/products";
+import { discoverySet, familyLabel, products } from "@/config/products";
+import { formatPrice } from "@/lib/format";
 
-/** Home page: hero, collection, quiz, discovery set. All content comes from src/config. */
+// Temporary Step 1 page: proves the config, fonts and price formatting.
+// Replaced section by section from Step 2 onward.
 export default function Home() {
-  const heroScenes: HeroScene[] = brand.hero.sequence.map((id) => {
-    const p = getProduct(id)!;
-    return {
-      id: p.id,
-      name: p.name,
-      family: getFamily(p.family).label,
-      accent: p.accent,
-      bottle: p.images.bottle,
-      alt: p.images.alt,
-    };
-  });
-
-  // Each section sits in its own Suspense boundary so React hydrates them as
-  // separate, shorter tasks instead of one long one (lower Total Blocking Time).
-  // Nothing here suspends: the fallbacks are never shown.
   return (
-    <>
-      <Suspense>
-        <Hero
-          scenes={heroScenes}
-          eyebrow={brand.name}
-          headline={<WordReveal text={brand.hero.headline} />}
-          subline={brand.hero.subline}
-          cta={{ href: "#quiz", label: brand.hero.cta }}
-          secondaryCta={{ href: "#collection", label: brand.hero.secondaryCta }}
-          particles={<GoldDust />}
-        />
-      </Suspense>
-
-      <Suspense>
-        <Collection
-          products={products}
-          families={families}
-          typeLabels={productTypeLabels}
-          heading={{
-            eyebrow: "The collection",
-            title: "Every bottle tells a story",
-            intro: "Eau de parfum, rich perfume oils and light body mists. Pick a family to narrow it down.",
-          }}
-        />
-      </Suspense>
-
-      <Suspense>
-        <ScentQuiz
-          products={products}
-          questions={[occasionQuestion, moodQuestion, strengthQuestion]}
-          copy={quiz}
-        />
-      </Suspense>
-
-      <Suspense>
-        <DiscoveryBanner
-          name={discoverySet.name}
-          tagline={discoverySet.tagline}
-          description={discoverySet.description}
-          price={discoverySet.price}
-          sizeLabel={`${discoverySet.vialCount} × ${discoverySet.vialMl}ml decants`}
-          vials={discoverySet.includes.map((id) => {
-            const p = getProduct(id)!;
-            return { id, name: p.name, image: vialImage(id), color: p.liquid };
-          })}
-        />
-      </Suspense>
-    </>
+    <main className="mx-auto max-w-5xl px-5 py-16 md:px-12">
+      <h1 className="font-display text-6xl">
+        {brand.name} <em className="italic">index</em>
+      </h1>
+      <ul className="mt-10 border-t border-ink">
+        {products.map((p) => (
+          <li key={p.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule py-4">
+            <span className="text-xs tracking-[2px]">{p.number}</span>
+            <span className="font-display text-3xl">{p.name}</span>
+            <span className="text-sm text-muted">{familyLabel(p.family)}</span>
+            <span className="text-sm text-muted">{p.notes}</span>
+            <span aria-hidden="true" className="size-3" style={{ background: p.liquid }} />
+            <span className="ml-auto text-sm">{p.sizes.map((s) => `${s.label} ${formatPrice(s.price)}`).join(" · ")}</span>
+          </li>
+        ))}
+        <li className="flex items-baseline gap-6 border-b border-rule py-4">
+          <span className="font-display text-3xl">{discoverySet.name}</span>
+          <span className="ml-auto text-sm">{formatPrice(discoverySet.price)}</span>
+        </li>
+      </ul>
+      <p className="mt-10 text-xs text-muted">{brand.footerNote}</p>
+    </main>
   );
 }
