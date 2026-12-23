@@ -61,6 +61,10 @@ export const copy = {
     title: "The index",
     aside: "Eight scents, each made in small batches. Tap a row to see the bottle.",
     orderLabel: "Order",
+    /** Column labels above the rows (desktop only). */
+    columns: { number: "No.", name: "Name", family: "Family", notes: "Notes", price: "From" },
+    /** Heading for the size list inside an open row. */
+    sizesLabel: "Sizes",
   },
   notes: {
     title: "How a scent unfolds",
