@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Base tokens. Mirrors brand.colors; full design pass comes in Step 2. */
+@theme {
+  --color-ink: #0b0a10;
+  --color-ink-soft: #15131d;
+  --color-indigo: #1f1a4d;
+  --color-indigo-deep: #130f33;
+  --color-gold: #c9973f;
+  --color-gold-bright: #e3b964;
+  --color-cream: #f3e9d7;
+  --color-cream-muted: #c9bfae;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
