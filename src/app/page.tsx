@@ -2,14 +2,16 @@ import { Collection } from "@/components/collection/Collection";
 import { GoldDust } from "@/components/hero/GoldDust";
 import { Hero, type HeroScene } from "@/components/hero/Hero";
 import { WordReveal } from "@/components/hero/WordReveal";
+import { ScentQuiz } from "@/components/quiz/ScentQuiz";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Bottle } from "@/components/ui/Bottle";
 import { brand } from "@/config/brand";
+import { moodQuestion, occasionQuestion, quiz, strengthQuestion } from "@/config/quiz";
 import { discoverySet, families, getFamily, getProduct, productTypeLabels, products, vialImage } from "@/config/products";
 
 /*
  * Home page. Sections not yet animated are static placeholders that later
- * steps replace (quiz → Step 6, discovery → Step 7).
+ * steps replace (discovery → Step 7).
  */
 export default function Home() {
   const heroScenes: HeroScene[] = brand.hero.sequence.map((id) => {
@@ -47,18 +49,11 @@ export default function Home() {
         }}
       />
 
-      {/* QUIZ (Step 6) */}
-      <section id="quiz" aria-labelledby="quiz-title" className="bg-indigo-deep/60 py-24 md:py-32">
-        <div className="container-page">
-          <SectionHeading
-            id="quiz-title"
-            align="center"
-            eyebrow="Find your scent"
-            title="Three questions. One bottle."
-            intro="Tell us where you're going and how you want to feel, and we'll pick the scent for you."
-          />
-        </div>
-      </section>
+      <ScentQuiz
+        products={products}
+        questions={[occasionQuestion, moodQuestion, strengthQuestion]}
+        copy={quiz}
+      />
 
       {/* DISCOVERY SET (Step 7) */}
       <section id="discovery" aria-labelledby="discovery-title" className="py-24 md:py-32">
