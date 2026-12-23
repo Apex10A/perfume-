@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
+import { AnimatePresence, LayoutGroup, m } from "framer-motion";
 import { useMemo, useState } from "react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import type { FamilyInfo, Product, ProductType } from "@/types/product";
@@ -53,12 +53,12 @@ export function Collection({ products, families, typeLabels, heading }: Props) {
         </p>
 
         <LayoutGroup>
-          <motion.ul layout className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:mt-8 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+          <m.ul layout className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:mt-8 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((p) => {
                 const fam = familyById.get(p.family)!;
                 return (
-                  <motion.li
+                  <m.li
                     key={p.id}
                     layout
                     initial={{ opacity: 0, scale: 0.92 }}
@@ -74,11 +74,11 @@ export function Collection({ products, families, typeLabels, heading }: Props) {
                       fromPrice={Math.min(...p.sizes.map((s) => s.price))}
                       dimmed={previewing !== null && p.family !== previewing}
                     />
-                  </motion.li>
+                  </m.li>
                 );
               })}
             </AnimatePresence>
-          </motion.ul>
+          </m.ul>
         </LayoutGroup>
       </div>
     </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 
@@ -78,7 +78,7 @@ export function ProductDrawer({ titleId, children }: Props) {
     <AnimatePresence onExitComplete={() => router.back()}>
       {open && (
         <div className="fixed inset-0 z-80" onKeyDown={onKeyDown}>
-          <motion.div
+          <m.div
             aria-hidden="true"
             className="absolute inset-0 bg-ink/70 backdrop-blur-sm"
             initial={{ opacity: 0 }}
@@ -87,7 +87,7 @@ export function ProductDrawer({ titleId, children }: Props) {
             transition={{ duration: 0.3 }}
             onClick={close}
           />
-          <motion.div
+          <m.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
@@ -113,7 +113,7 @@ export function ProductDrawer({ titleId, children }: Props) {
               </button>
             </div>
             <div className="overflow-y-auto overscroll-contain px-5 pt-2 pb-10 md:px-8">{children}</div>
-          </motion.div>
+          </m.div>
         </div>
       )}
     </AnimatePresence>

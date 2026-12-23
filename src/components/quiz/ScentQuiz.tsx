@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion, type Variants } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
@@ -127,7 +127,7 @@ export function ScentQuiz({ products, questions, copy }: Props) {
               aria-valuenow={Math.min(step, questions.length)}
               className="h-1 flex-1 overflow-hidden rounded-full bg-cream/10"
             >
-              <motion.div
+              <m.div
                 className="h-full origin-left rounded-full bg-gold"
                 initial={false}
                 animate={{ scaleX: Math.min(step, questions.length) / questions.length }}
@@ -142,7 +142,7 @@ export function ScentQuiz({ products, questions, copy }: Props) {
           <div className="relative min-h-[26rem] md:min-h-[22rem]">
             <AnimatePresence mode="wait" custom={dir} initial={false}>
               {!done ? (
-                <motion.div key={q.id} custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
+                <m.div key={q.id} custom={dir} variants={slide} initial="enter" animate="center" exit="exit">
                   <h3
                     ref={focusQuestion}
                     tabIndex={-1}
@@ -150,14 +150,14 @@ export function ScentQuiz({ products, questions, copy }: Props) {
                   >
                     {q.prompt}
                   </h3>
-                  <motion.ul
+                  <m.ul
                     variants={cards}
                     className={`mt-8 grid gap-3 ${q.options.length === 3 ? "sm:grid-cols-3" : "grid-cols-2"}`}
                   >
                     {q.options.map((opt) => {
                       const selected = picks[step] === opt.id;
                       return (
-                        <motion.li key={opt.id} variants={card}>
+                        <m.li key={opt.id} variants={card}>
                           <button
                             type="button"
                             onClick={() => choose(opt.id)}
@@ -179,10 +179,10 @@ export function ScentQuiz({ products, questions, copy }: Props) {
                             <span className="font-display text-2xl leading-tight text-cream">{opt.label}</span>
                             <span className="text-sm text-cream-muted">{opt.description}</span>
                           </button>
-                        </motion.li>
+                        </m.li>
                       );
                     })}
-                  </motion.ul>
+                  </m.ul>
                   {step > 0 && (
                     <div className="mt-6 text-center">
                       <button
@@ -194,10 +194,10 @@ export function ScentQuiz({ products, questions, copy }: Props) {
                       </button>
                     </div>
                   )}
-                </motion.div>
+                </m.div>
               ) : (
                 result && (
-                  <motion.div
+                  <m.div
                     key="result"
                     ref={revealResult}
                     tabIndex={-1}
@@ -210,7 +210,7 @@ export function ScentQuiz({ products, questions, copy }: Props) {
                     className="outline-none"
                   >
                     <QuizResult result={result} copy={copy} onRestart={restart} />
-                  </motion.div>
+                  </m.div>
                 )
               )}
             </AnimatePresence>
@@ -237,7 +237,7 @@ function QuizResult({
     <div className="relative grid items-center gap-8 rounded-3xl border border-line bg-ink-soft/80 p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
       {/* Reveal: glow blooms, then the bottle springs up into place. */}
       <div className="relative flex justify-center">
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="absolute top-1/2 left-1/2 size-56 -translate-1/2 rounded-full blur-3xl"
           style={{ background: best.accent }}
@@ -245,17 +245,17 @@ function QuizResult({
           animate={{ opacity: 0.55, scale: 1 }}
           transition={{ duration: 1.1, ease }}
         />
-        <motion.div
+        <m.div
           className="relative w-32 md:w-44"
           initial={{ opacity: 0, y: 40, scale: 0.85 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.15 }}
         >
           <Bottle src={best.images.bottle} alt={best.images.alt} width={176} sizes="176px" />
-        </motion.div>
+        </m.div>
       </div>
 
-      <motion.div
+      <m.div
         initial="hidden"
         animate="show"
         variants={{ show: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } } }}
@@ -301,14 +301,14 @@ function QuizResult({
             </button>
           </div>,
         ].map((node, i) => (
-          <motion.div
+          <m.div
             key={i}
             variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } } }}
           >
             {node}
-          </motion.div>
+          </m.div>
         ))}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

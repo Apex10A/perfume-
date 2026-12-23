@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { Family, FamilyInfo } from "@/types/product";
 
 export type FilterValue = Family | "all";
@@ -45,7 +45,7 @@ export function FamilyFilter({ families, total, value, onChange, onPreview }: Pr
             }`}
           >
             {selected && (
-              <motion.span
+              <m.span
                 layoutId="family-pill"
                 aria-hidden="true"
                 className="absolute inset-0 -z-10 rounded-full bg-gold"

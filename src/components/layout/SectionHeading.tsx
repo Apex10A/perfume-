@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -17,7 +17,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function SectionHeading({ id, eyebrow, title, intro, align = "left" }: Props) {
   const center = align === "center";
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -15% 0px" }}
@@ -29,6 +29,6 @@ export function SectionHeading({ id, eyebrow, title, intro, align = "left" }: Pr
         {title}
       </h2>
       {intro && <p className="mt-4 text-base leading-relaxed text-cream-muted md:text-lg">{intro}</p>}
-    </motion.div>
+    </m.div>
   );
 }

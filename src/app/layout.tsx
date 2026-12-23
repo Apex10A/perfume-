@@ -7,18 +7,21 @@ import { MotionProvider } from "@/components/providers/MotionProvider";
 import { brand } from "@/config/brand";
 import "./globals.css";
 
-// "vietnamese" subset carries Ọ and other Yoruba dotted letters.
+// `subsets` only controls preloading: every unicode range (including the
+// "vietnamese" one that carries Ọ and other Yoruba dotted letters) stays in
+// the CSS and downloads on demand. Preloading just "latin" keeps the hero
+// image from competing with font files. Only the weights the design uses.
 const display = Cormorant_Garamond({
   variable: "--font-cormorant",
-  subsets: ["latin", "latin-ext", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
 const sans = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext", "vietnamese"],
+  subsets: ["latin"],
   display: "swap",
 });
 

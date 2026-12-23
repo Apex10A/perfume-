@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 import { useRef } from "react";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Bottle } from "@/components/ui/Bottle";
@@ -36,7 +36,7 @@ function FanVial({ vial, index, count, progress, reduce }: {
   const final = { x: `${offset * SPREAD_X}%`, rotate: offset * SPREAD_ROTATE, y: `${Math.abs(offset) * SPREAD_LIFT}%` };
 
   return (
-    <motion.div
+    <m.div
       className="absolute bottom-0 left-1/2 w-11 -translate-x-1/2 origin-bottom md:w-18"
       style={{ ...(reduce ? final : { x, rotate, y }), zIndex: count - Math.abs(Math.round(offset)) }}
     >
@@ -48,7 +48,7 @@ function FanVial({ vial, index, count, progress, reduce }: {
         />
         <Bottle src={vial.image} alt="" width={64} ratio={400 / 120} sizes="64px" className="relative" />
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

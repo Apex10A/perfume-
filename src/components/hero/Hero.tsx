@@ -2,7 +2,7 @@
 
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -64,7 +64,7 @@ function BackgroundLayer({ progress, index, count, accent }: {
 }) {
   const opacity = useSceneOpacity(progress, index, count);
   return (
-    <motion.div
+    <m.div
       className="absolute inset-0"
       style={{
         opacity,
@@ -78,9 +78,12 @@ function BottleLayer({ progress, index, count, scene, active }: {
   progress: MotionValue<number>; index: number; count: number; scene: HeroScene; active: boolean;
 }) {
   const opacity = useSceneOpacity(progress, index, count);
+  // Fully transparent layers are also hidden: inside the CSS-animated 3D parent,
+  // the browser otherwise counts an opacity-0 bottle as the page's LCP image.
+  const visibility = useTransform(opacity, (o) => (o <= 0.001 ? "hidden" : "visible"));
   const mask = `url("${scene.bottle}") center / contain no-repeat`;
   return (
-    <motion.div className="absolute inset-0" style={{ opacity }} aria-hidden={!active}>
+    <m.div className="absolute inset-0" style={{ opacity, visibility }} aria-hidden={!active}>
       <Bottle
         src={scene.bottle}
         alt={active ? scene.alt : ""}
@@ -96,7 +99,7 @@ function BottleLayer({ progress, index, count, scene, active }: {
       >
         <div className="absolute inset-y-0 left-0 w-1/3 animate-sheen bg-linear-to-r from-transparent via-white/30 to-transparent" />
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -143,31 +146,31 @@ export function Hero({ scenes, eyebrow, headline, subline, cta, secondaryCta, pa
           {/* Bottle */}
           <div className="flex flex-col items-center md:order-2">
             <div className="relative aspect-2/3 h-[34svh] perspective-[1100px] md:h-[62svh]">
-              <motion.div
+              <m.div
                 className="absolute inset-0 transform-3d"
                 // Always pass style: dropping it would leave the last transform in place.
                 style={reduce ? { rotateZ: 0, rotateX: 0, rotateY: 0 } : { rotateZ: tiltZ, rotateX: tiltX, rotateY: turnY }}
               >
-                <motion.div
-                  className="absolute inset-0 transform-3d"
-                  animate={{ rotateY: [-14, 14], y: [-8, 8] }}
-                  transition={{
-                    rotateY: { duration: 8, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" },
-                    y: { duration: 4.5, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" },
-                  }}
-                >
-                  {scenes.map((s, i) => (
-                    <BottleLayer
-                      key={s.id}
-                      progress={scrollYProgress}
-                      index={i}
-                      count={count}
-                      scene={s}
-                      active={i === active}
-                    />
-                  ))}
-                </motion.div>
-              </motion.div>
+                {/*
+                  Idle float + sway as CSS keyframes: the compositor runs them with
+                  no per-frame JavaScript (a looping Framer animation fired a
+                  callback every frame). Reduced motion: the global rule stops them.
+                */}
+                <div className="absolute inset-0 animate-bob transform-3d">
+                  <div className="absolute inset-0 animate-sway transform-3d">
+                    {scenes.map((s, i) => (
+                      <BottleLayer
+                        key={s.id}
+                        progress={scrollYProgress}
+                        index={i}
+                        count={count}
+                        scene={s}
+                        active={i === active}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </m.div>
               {/* Soft floor shadow */}
               <div
                 aria-hidden="true"
@@ -178,7 +181,7 @@ export function Hero({ scenes, eyebrow, headline, subline, cta, secondaryCta, pa
             {/* Current scent caption + progress dots */}
             <div className="mt-5 flex h-11 flex-col items-center justify-start text-center">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.p
+                <m.p
                   key={current.id}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -188,7 +191,7 @@ export function Hero({ scenes, eyebrow, headline, subline, cta, secondaryCta, pa
                 >
                   <span className="eyebrow mr-2 text-[0.65rem]">{current.family}</span>
                   <span className="font-display text-lg text-cream">{current.name}</span>
-                </motion.p>
+                </m.p>
               </AnimatePresence>
               <div aria-hidden="true" className="mt-2 flex gap-1.5">
                 {scenes.map((s, i) => (
@@ -222,14 +225,14 @@ export function Hero({ scenes, eyebrow, headline, subline, cta, secondaryCta, pa
         </div>
 
         {/* Scroll cue (desktop) */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           style={{ opacity: scrollCue }}
           className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[0.65rem] tracking-[0.3em] text-cream-muted uppercase md:flex"
         >
           Scroll
           <span className="h-10 w-px bg-linear-to-b from-gold to-transparent" />
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { formatPrice } from "@/lib/format";
 import type { Size } from "@/types/product";
 
@@ -35,7 +35,7 @@ export function SizeSelector({ name, sizes, value, onChange }: Props) {
                 className="sr-only"
               />
               {checked && (
-                <motion.span
+                <m.span
                   layoutId={`${name}-highlight`}
                   aria-hidden="true"
                   className="absolute inset-0 -z-10 rounded-[0.7rem] bg-gold"

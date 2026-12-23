@@ -36,7 +36,11 @@
 
   --animate-word-rise: word-rise 0.9s var(--ease-out-soft) both;
   --animate-sheen: sheen 7s ease-in-out infinite;
-  --animate-dust: dust 18s linear infinite;
+  --animate-dust-a: dust-a 18s linear infinite;
+  --animate-dust-b: dust-b 18s linear infinite;
+  --animate-dust-c: dust-c 18s linear infinite;
+  --animate-sway: sway 8s ease-in-out infinite alternate;
+  --animate-bob: bob 4.5s ease-in-out infinite alternate;
   --animate-float: float 2.6s ease-in-out infinite alternate;
 
   @keyframes float {
@@ -71,25 +75,38 @@
     }
   }
 
-  /* Gold dust drifting upward with a slight sideways wander. */
-  @keyframes dust {
-    0% {
-      transform: translate3d(0, 0, 0);
-      opacity: 0;
-    }
-    15% {
-      opacity: var(--dust-opacity, 0.7);
-    }
-    50% {
-      transform: translate3d(var(--dust-x, 12px), -45vh, 0);
-    }
-    85% {
-      opacity: var(--dust-opacity, 0.7);
-    }
-    100% {
-      transform: translate3d(0, -90vh, 0);
-      opacity: 0;
-    }
+  /*
+   * Gold dust drifting upward. Fixed values only: a var() inside keyframes
+   * forces the animation onto the main thread. Three drift variants give
+   * variety; each dot's own opacity sits on its wrapper.
+   */
+  @keyframes dust-a {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    15%, 85% { opacity: 1; }
+    50% { transform: translate3d(18px, -45vh, 0); }
+    100% { transform: translate3d(0, -90vh, 0); opacity: 0; }
+  }
+  @keyframes dust-b {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    15%, 85% { opacity: 1; }
+    50% { transform: translate3d(-22px, -45vh, 0); }
+    100% { transform: translate3d(0, -90vh, 0); opacity: 0; }
+  }
+  @keyframes dust-c {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    15%, 85% { opacity: 1; }
+    50% { transform: translate3d(6px, -45vh, 0); }
+    100% { transform: translate3d(0, -90vh, 0); opacity: 0; }
+  }
+
+  /* Hero bottle idle motion, run by the compositor (no per-frame JS). */
+  @keyframes sway {
+    from { transform: rotateY(-14deg); }
+    to { transform: rotateY(14deg); }
+  }
+  @keyframes bob {
+    from { transform: translateY(-8px); }
+    to { transform: translateY(8px); }
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { m, type Variants } from "framer-motion";
 import type { Note } from "@/types/product";
 
 type Layer = { key: string; label: string; hint: string; notes: Note[] };
@@ -9,6 +9,8 @@ type Props = {
   layers: Layer[];
   accent: string;
   headingId: string;
+  /** One level below the product name: h2 on the full page, h3 in the drawer. */
+  headingLevel?: "h2" | "h3";
 };
 
 /** Widths make the stack read as a pyramid: narrow top, wide base. */
@@ -25,13 +27,14 @@ const layer: Variants = {
 };
 
 /** Top, heart and base notes sliding in one after another with spring easing. */
-export function ScentPyramid({ layers, accent, headingId }: Props) {
+export function ScentPyramid({ layers, accent, headingId, headingLevel = "h3" }: Props) {
+  const Heading = headingLevel;
   return (
     <section aria-labelledby={headingId}>
-      <h3 id={headingId} className="eyebrow">
+      <Heading id={headingId} className="eyebrow">
         Scent pyramid
-      </h3>
-      <motion.ol
+      </Heading>
+      <m.ol
         variants={stack}
         initial="hidden"
         whileInView="show"
@@ -39,7 +42,7 @@ export function ScentPyramid({ layers, accent, headingId }: Props) {
         className="mt-4 flex flex-col items-center gap-2"
       >
         {layers.map((l, i) => (
-          <motion.li
+          <m.li
             key={l.key}
             variants={layer}
             className="relative w-full overflow-hidden rounded-2xl border border-line px-4 py-3.5"
@@ -67,9 +70,9 @@ export function ScentPyramid({ layers, accent, headingId }: Props) {
                 </li>
               ))}
             </ul>
-          </motion.li>
+          </m.li>
         ))}
-      </motion.ol>
+      </m.ol>
     </section>
   );
 }

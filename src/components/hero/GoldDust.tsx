@@ -2,6 +2,9 @@ import type { CSSProperties } from "react";
 
 const COUNT = 22;
 
+/** Drift variants (full class names so Tailwind generates them). */
+const variants = ["animate-dust-a", "animate-dust-b", "animate-dust-c"];
+
 /**
  * Deterministic pseudo-random in [0, 1). Integer-only hashing so every JS
  * engine (server and browsers) produces identical values: no hydration mismatch.
@@ -19,37 +22,37 @@ const dots = Array.from({ length: COUNT }, (_, i) => ({
   size: 1.5 + seeded(i, 3) * 2.5,
   duration: 14 + seeded(i, 4) * 14,
   delay: -seeded(i, 5) * 28,
-  drift: (seeded(i, 6) - 0.5) * 60,
   opacity: 0.35 + seeded(i, 7) * 0.5,
 }));
 
 /**
- * Slow-rising gold dust. Pure CSS transforms, no JavaScript.
+ * Slow-rising gold dust. CSS transform/opacity keyframes only, so the
+ * compositor runs them with no main-thread work.
  * Half the dots are hidden on phones; all are hidden with reduced motion.
  */
 export function GoldDust() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden motion-reduce:hidden">
       {dots.map((d, i) => (
+        // Wrapper: position and this dot's opacity (static). Inner dot: the animation.
         <span
           key={i}
-          className={`absolute rounded-full bg-gold-bright animate-dust will-change-transform ${
-            i % 2 ? "max-md:hidden" : ""
-          }`}
-          style={
-            {
-              left: `${d.left}%`,
-              top: `${d.top}%`,
-              width: d.size,
-              height: d.size,
-              boxShadow: `0 0 ${d.size * 3}px rgb(227 185 100 / 0.8)`,
-              animationDuration: `${d.duration}s`,
-              animationDelay: `${d.delay}s`,
-              "--dust-x": `${d.drift}px`,
-              "--dust-opacity": d.opacity,
-            } as CSSProperties
-          }
-        />
+          className={`absolute ${i % 2 ? "max-md:hidden" : ""}`}
+          style={{ left: `${d.left}%`, top: `${d.top}%`, opacity: d.opacity }}
+        >
+          <span
+            className={`block rounded-full bg-gold-bright ${variants[i % variants.length]}`}
+            style={
+              {
+                width: d.size,
+                height: d.size,
+                boxShadow: `0 0 ${d.size * 3}px rgb(227 185 100 / 0.8)`,
+                animationDuration: `${d.duration}s`,
+                animationDelay: `${d.delay}s`,
+              } as CSSProperties
+            }
+          />
+        </span>
       ))}
     </div>
   );

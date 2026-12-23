@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useState } from "react";
 import { Bottle } from "@/components/ui/Bottle";
 import { buttonClass } from "@/components/ui/Button";
@@ -47,11 +47,9 @@ export function ProductView({
             className="absolute top-1/2 left-1/2 size-56 -translate-1/2 rounded-full opacity-50 blur-3xl"
             style={{ background: product.accent }}
           />
-          <motion.div layoutId={`bottle-${product.id}`} className="relative w-36 @md:w-44 @3xl:w-64">
-            <motion.div
-              animate={{ y: [-6, 6] }}
-              transition={{ duration: 3.2, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
-            >
+          <m.div layoutId={`bottle-${product.id}`} className="relative w-36 @md:w-44 @3xl:w-64">
+            {/* CSS float: compositor-only, no per-frame JS. */}
+            <div className="animate-bob">
               <Bottle
                 src={product.images.bottle}
                 alt={product.images.alt}
@@ -59,8 +57,8 @@ export function ProductView({
                 sizes="(min-width: 768px) 256px, 176px"
                 eager
               />
-            </motion.div>
-          </motion.div>
+            </div>
+          </m.div>
         </div>
 
         {/* Details */}
@@ -122,6 +120,7 @@ export function ProductView({
 
           <ScentPyramid
             headingId={`${titleId}-pyramid`}
+            headingLevel={headingLevel === "h1" ? "h2" : "h3"}
             accent={product.accent}
             layers={noteLayers.map((l) => ({ ...l, notes: product[l.key] }))}
           />

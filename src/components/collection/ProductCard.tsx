@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import Link from "next/link";
 import type { PointerEvent } from "react";
 import { Bottle } from "@/components/ui/Bottle";
@@ -49,7 +49,7 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
   const quickSize = product.sizes[0];
 
   return (
-    <motion.div
+    <m.div
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       style={reduce ? { x: 0, y: 0, rotateX: 0, rotateY: 0 } : { x, y, rotateX, rotateY, transformPerspective: 900 }}
@@ -69,7 +69,7 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
         <div className="relative mx-auto w-24 sm:w-28 md:w-32">
           <div className="transition-transform duration-500 ease-out-soft group-hover:-translate-y-2 group-hover:scale-[1.04]">
             {/* Shared with the product drawer: the bottle flies from card to drawer. */}
-            <motion.div layoutId={`bottle-${product.id}`}>
+            <m.div layoutId={`bottle-${product.id}`}>
               {/* Float lives on an inner element: a CSS transform animation would override Framer's inline transform. */}
               <div className="group-hover:animate-float">
                 <Bottle
@@ -79,7 +79,7 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
                   sizes="(min-width: 768px) 128px, 112px"
                 />
               </div>
-            </motion.div>
+            </m.div>
           </div>
           <div
             aria-hidden="true"
@@ -121,6 +121,6 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
           </a>
         </div>
       </article>
-    </motion.div>
+    </m.div>
   );
 }
