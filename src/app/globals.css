@@ -29,6 +29,42 @@
   --text-label--line-height: 1.4;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*
+   * Load-time motion is plain CSS so it runs before hydration (no wait on JS
+   * for the hero title, which is the largest paint). Re-keying an element in
+   * React replays its animation. Fixed values only: no var() in keyframes,
+   * so the browser can run them on the compositor.
+   */
+  --animate-rise: rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.7s ease both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      transform: translateY(108%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
 }
 
 /* Page width: 1280px max, 20px side padding on phones, 48px from tablet up. */

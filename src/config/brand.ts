@@ -49,6 +49,13 @@ export const copy = {
   },
   hero: {
     orderLabel: "Order on WhatsApp",
+    /** Label before the 01–08 picker under the hero. */
+    pickerLabel: "The eight",
+    /** Screen-reader name for the picker and its buttons. */
+    pickerName: "Choose the featured scent",
+    sizeName: "Size",
+    /** Announced when the featured scent changes. */
+    nowFeaturing: "Now featuring",
   },
   index: {
     title: "The index",
