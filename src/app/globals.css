@@ -37,6 +37,16 @@
   --animate-word-rise: word-rise 0.9s var(--ease-out-soft) both;
   --animate-sheen: sheen 7s ease-in-out infinite;
   --animate-dust: dust 18s linear infinite;
+  --animate-float: float 2.6s ease-in-out infinite alternate;
+
+  @keyframes float {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-8px);
+    }
+  }
 
   @keyframes word-rise {
     from {
@@ -94,6 +104,14 @@
 }
 
 /* Small uppercase label that sits above section headings. */
+/* Horizontal scrollers (filter pills on phones) without a visible scrollbar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.75rem;

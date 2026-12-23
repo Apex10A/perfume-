@@ -1,4 +1,4 @@
-import type { DiscoverySet, Family, FamilyInfo, Product } from "@/types/product";
+import type { DiscoverySet, Family, FamilyInfo, Product, ProductType } from "@/types/product";
 
 /**
  * Product catalogue. All scents, names and prices are fictional demo data.
@@ -305,3 +305,10 @@ export const getFamily = (id: Family) => families.find((f) => f.id === id)!;
 
 /** Sample vial image for one scent in the discovery set fan. */
 export const vialImage = (id: string) => `/images/bottles/vial-${id}.svg`;
+
+/** How each product type is named on cards and size selectors. */
+export const productTypeLabels: Record<ProductType, string> = {
+  edp: "Eau de parfum",
+  oil: "Perfume oil",
+  mist: "Body mist",
+};

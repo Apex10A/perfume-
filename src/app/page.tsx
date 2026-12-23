@@ -1,15 +1,15 @@
+import { Collection } from "@/components/collection/Collection";
 import { GoldDust } from "@/components/hero/GoldDust";
 import { Hero, type HeroScene } from "@/components/hero/Hero";
 import { WordReveal } from "@/components/hero/WordReveal";
 import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Bottle } from "@/components/ui/Bottle";
 import { brand } from "@/config/brand";
-import { discoverySet, getFamily, getProduct, products, vialImage } from "@/config/products";
-import { formatPrice } from "@/lib/format";
+import { discoverySet, families, getFamily, getProduct, productTypeLabels, products, vialImage } from "@/config/products";
 
 /*
  * Home page. Sections not yet animated are static placeholders that later
- * steps replace (grid → Step 4, quiz → Step 6, discovery → Step 7).
+ * steps replace (quiz → Step 6, discovery → Step 7).
  */
 export default function Home() {
   const heroScenes: HeroScene[] = brand.hero.sequence.map((id) => {
@@ -36,33 +36,16 @@ export default function Home() {
         particles={<GoldDust />}
       />
 
-      {/* COLLECTION (grid + filter in Step 4) */}
-      <section id="collection" aria-labelledby="collection-title" className="py-24 md:py-32">
-        <div className="container-page">
-          <SectionHeading
-            id="collection-title"
-            eyebrow="The collection"
-            title="Every bottle tells a story"
-            intro="Eau de parfum, rich perfume oils and light body mists. Tap a scent to see its notes."
-          />
-          <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-6">
-            {products.map((p) => (
-              <li
-                key={p.id}
-                className="rounded-2xl border border-line bg-ink-soft/80 p-4 md:p-5"
-                style={{ boxShadow: `0 20px 60px -40px ${p.accent}` }}
-              >
-                <div className="mx-auto w-24 sm:w-28 md:w-32">
-                  <Bottle src={p.images.bottle} alt={p.images.alt} width={160} />
-                </div>
-                <p className="eyebrow mt-4 text-[0.65rem]">{getFamily(p.family).label}</p>
-                <h3 className="mt-1 text-2xl leading-tight text-cream">{p.name}</h3>
-                <p className="mt-1 text-sm text-cream-muted">from {formatPrice(Math.min(...p.sizes.map((s) => s.price)))}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Collection
+        products={products}
+        families={families}
+        typeLabels={productTypeLabels}
+        heading={{
+          eyebrow: "The collection",
+          title: "Every bottle tells a story",
+          intro: "Eau de parfum, rich perfume oils and light body mists. Pick a family to narrow it down.",
+        }}
+      />
 
       {/* QUIZ (Step 6) */}
       <section id="quiz" aria-labelledby="quiz-title" className="bg-indigo-deep/60 py-24 md:py-32">
