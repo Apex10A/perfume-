@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { FeaturedProvider } from "@/components/featured/FeaturedProvider";
+import { Masthead } from "@/components/layout/Masthead";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { brand, tokens } from "@/config/brand";
+import { brand, copy, tokens } from "@/config/brand";
 import "./globals.css";
 
 // Display: Playfair Display 400, with italic for emphasis.
@@ -35,8 +38,20 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} antialiased`}>
-      <body className="min-h-dvh bg-paper font-sans text-ink">
-        <MotionProvider>{children}</MotionProvider>
+      <body id="top" className="min-h-dvh bg-paper font-sans text-ink">
+        <a
+          href="#main"
+          className="label sr-only z-50 bg-ink px-4 py-3 text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          {copy.skipLink}
+        </a>
+        <MotionProvider>
+          <FeaturedProvider>
+            <ScrollProgress />
+            <Masthead />
+            <main id="main">{children}</main>
+          </FeaturedProvider>
+        </MotionProvider>
       </body>
     </html>
   );

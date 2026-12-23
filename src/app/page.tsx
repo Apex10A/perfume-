@@ -1,32 +1,66 @@
-import { brand } from "@/config/brand";
-import { discoverySet, familyLabel, products } from "@/config/products";
+import { brand, copy, nav } from "@/config/brand";
+import { discoverySet, familyLabel, fromPrice, products } from "@/config/products";
+import { Bottle } from "@/components/ui/Bottle";
+import { Rule } from "@/components/ui/Rule";
 import { formatPrice } from "@/lib/format";
 
-// Temporary Step 1 page: proves the config, fonts and price formatting.
-// Replaced section by section from Step 2 onward.
+/**
+ * Step 2 preview: the shell, type scale, rules and placeholder bottles.
+ * Each block below is replaced by its real section in Steps 3–6.
+ */
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-5 py-16 md:px-12">
-      <h1 className="font-display text-6xl">
-        {brand.name} <em className="italic">index</em>
-      </h1>
-      <ul className="mt-10 border-t border-ink">
-        {products.map((p) => (
-          <li key={p.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-rule py-4">
-            <span className="text-xs tracking-[2px]">{p.number}</span>
-            <span className="font-display text-3xl">{p.name}</span>
-            <span className="text-sm text-muted">{familyLabel(p.family)}</span>
-            <span className="text-sm text-muted">{p.notes}</span>
-            <span aria-hidden="true" className="size-3" style={{ background: p.liquid }} />
-            <span className="ml-auto text-sm">{p.sizes.map((s) => `${s.label} ${formatPrice(s.price)}`).join(" · ")}</span>
-          </li>
-        ))}
-        <li className="flex items-baseline gap-6 border-b border-rule py-4">
-          <span className="font-display text-3xl">{discoverySet.name}</span>
-          <span className="ml-auto text-sm">{formatPrice(discoverySet.price)}</span>
-        </li>
-      </ul>
-      <p className="mt-10 text-xs text-muted">{brand.footerNote}</p>
-    </main>
+    <div className="shell">
+      {/* Type scale preview (the real hero comes in Step 3). */}
+      <section aria-labelledby="specimen" className="py-12 md:py-20">
+        <p className="label text-muted">Type scale</p>
+        <h1 id="specimen" className="mt-6 font-display text-hero">
+          Lagos
+          <br />
+          <em>nights</em>
+        </h1>
+        <p className="mt-8 max-w-sm text-muted">{products[1].description}</p>
+      </section>
+      <Rule />
+
+      <section id="index" aria-labelledby="index-title" className="py-12 md:py-20">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <h2 id="index-title" className="font-display text-section">
+            {copy.index.title}
+          </h2>
+          <p className="max-w-xs text-muted">{copy.index.aside}</p>
+        </div>
+
+        {/* Placeholder bottles: one silhouette, eight liquids. */}
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-4 md:mt-14 md:gap-x-12">
+          {products.map((p) => (
+            <li key={p.id}>
+              <Bottle product={p} sizes="(min-width: 640px) 22vw, 45vw" className="mx-auto max-w-40" />
+              <Rule tone="soft" className="mt-5" />
+              <p className="label mt-3 text-muted">
+                {p.number} · {familyLabel(p.family)}
+              </p>
+              <p className="mt-1 font-display text-item">{p.name}</p>
+              <p className="mt-1 text-sm text-muted">from {formatPrice(fromPrice(p))}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Anchors for the rest of the nav; filled in by later steps. */}
+      {nav.slice(1).map((item) => (
+        <section key={item.href} id={item.href.slice(1)} aria-label={item.label} className="py-12">
+          <Rule />
+          <p className="label mt-6 text-muted">{item.label}: coming in a later step</p>
+        </section>
+      ))}
+
+      <footer className="pb-12">
+        <Rule />
+        <p className="label mt-6 text-muted">
+          {brand.name} · {discoverySet.name} {formatPrice(discoverySet.price)} · {brand.footerNote}
+        </p>
+      </footer>
+    </div>
   );
 }

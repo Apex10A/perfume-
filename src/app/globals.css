@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Base tokens, mirroring `tokens` in src/config/brand.ts.
- * The full type scale, rules and layout come in Step 2.
+ * Design tokens, mirroring `tokens` in src/config/brand.ts.
+ * Editorial rules: no rounded corners, no shadows, no gradients in the UI.
+ * Colour comes only from the bottle liquids.
  */
 @theme {
   --color-paper: #f5f1e8;
@@ -14,4 +15,86 @@
 
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Type scale: fluid between 375px phones and 1280px desktop. */
+  --text-hero: clamp(3.75rem, 10.5vw + 0.5rem, 9.375rem); /* ~150px desktop */
+  --text-hero--line-height: 0.92;
+  --text-hero--letter-spacing: -0.02em;
+  --text-section: clamp(2.25rem, 3.5vw + 1.25rem, 3.75rem); /* ~60px */
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.01em;
+  --text-item: clamp(1.625rem, 1.2vw + 1.2rem, 2.125rem); /* ~34px */
+  --text-item--line-height: 1.1;
+  --text-label: 0.75rem; /* 12px small-caps labels */
+  --text-label--line-height: 1.4;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Page width: 1280px max, 20px side padding on phones, 48px from tablet up. */
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* 12px uppercase label with 2px tracking. */
+@utility label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Underlined text link; hover is an opacity change only (200ms). */
+@utility link-ink {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: opacity 200ms ease;
+  &:hover {
+    opacity: 0.6;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  /* Anchored sections land below the top edge, not flush against it. */
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

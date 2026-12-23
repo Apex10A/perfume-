@@ -39,6 +39,14 @@ export const nav = [
 
 /** Section copy. */
 export const copy = {
+  skipLink: "Skip to content",
+  masthead: {
+    /** Printed as "No. 02 of 08". */
+    counterPrefix: "No.",
+    counterOf: "of",
+    /** Read out to screen readers before the counter. */
+    counterLabel: "Featured scent",
+  },
   hero: {
     orderLabel: "Order on WhatsApp",
   },
