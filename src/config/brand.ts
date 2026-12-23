@@ -68,6 +68,9 @@ export const copy = {
   },
   notes: {
     title: "How a scent unfolds",
+    /** Line on the right; the featured scent's name follows it. */
+    asidePrefix: "Shown for",
+    asideHint: "Pick another scent in the index or under the hero.",
     layers: [
       { key: "topNotes", label: "Top", when: "First minutes" },
       { key: "heartNotes", label: "Heart", when: "The first hours" },
@@ -76,8 +79,10 @@ export const copy = {
   },
   quiz: {
     title: "Find your scent",
+    aside: "Three questions, one bottle. Answer in any order.",
     suggestion: "We suggest",
     orderLabel: "Order on WhatsApp",
+    alsoTry: "Also try",
     restart: "Start again",
   },
   discovery: {
