@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand, nav } from "@/config/brand";
 import { buildContactLink } from "@/lib/whatsapp";
 import { ChatIcon } from "@/components/ui/ChatIcon";
@@ -6,18 +7,18 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink/70 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <a href="#top" className="font-display text-2xl leading-none text-cream">
+        <Link href="/" className="font-display text-2xl leading-none text-cream">
           {brand.shortName}
           <span className="ml-1.5 hidden text-base text-cream-muted sm:inline">Fragrance House</span>
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-8 text-sm text-cream-muted">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="transition-colors hover:text-gold-bright">
+                <Link href={item.href} className="transition-colors hover:text-gold-bright">
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

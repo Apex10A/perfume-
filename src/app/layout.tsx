@@ -32,7 +32,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html lang="en" id="top" className={`${display.variable} ${sans.variable} antialiased`}>
       <body className="min-h-dvh bg-ink font-sans text-cream">
@@ -47,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          {modal}
         </MotionProvider>
       </body>
     </html>

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import Link from "next/link";
 import type { PointerEvent } from "react";
 import { Bottle } from "@/components/ui/Bottle";
 import { ChatIcon } from "@/components/ui/ChatIcon";
@@ -62,19 +63,23 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
       />
 
       <article
-        className="flex h-full flex-col rounded-2xl border border-line bg-ink-soft/90 p-4 transition-[transform,border-color] duration-500 ease-out-soft group-hover:-translate-y-1.5 md:p-5"
+        className="relative flex h-full flex-col rounded-2xl border border-line bg-ink-soft/90 p-4 transition-[transform,border-color] duration-500 ease-out-soft group-hover:-translate-y-1.5 md:p-5"
         style={{ boxShadow: `0 24px 60px -44px ${product.accent}` }}
       >
         <div className="relative mx-auto w-24 sm:w-28 md:w-32">
           <div className="transition-transform duration-500 ease-out-soft group-hover:-translate-y-2 group-hover:scale-[1.04]">
-            <div className="group-hover:animate-float">
-              <Bottle
-                src={product.images.bottle}
-                alt={product.images.alt}
-                width={160}
-                sizes="(min-width: 768px) 128px, 112px"
-              />
-            </div>
+            {/* Shared with the product drawer: the bottle flies from card to drawer. */}
+            <motion.div layoutId={`bottle-${product.id}`}>
+              {/* Float lives on an inner element: a CSS transform animation would override Framer's inline transform. */}
+              <div className="group-hover:animate-float">
+                <Bottle
+                  src={product.images.bottle}
+                  alt={product.images.alt}
+                  width={160}
+                  sizes="(min-width: 768px) 128px, 112px"
+                />
+              </div>
+            </motion.div>
           </div>
           <div
             aria-hidden="true"
@@ -86,7 +91,16 @@ export function ProductCard({ product, familyLabel, familyColor, typeLabels, fro
           <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: familyColor }} />
           {familyLabel}
         </p>
-        <h3 className="mt-1 text-2xl leading-tight text-cream">{product.name}</h3>
+        <h3 className="mt-1 text-2xl leading-tight text-cream">
+          {/* Stretched link: the whole card opens the product; Order stays separately clickable. */}
+          <Link
+            href={`/scent/${product.id}`}
+            scroll={false}
+            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-gold-bright"
+          >
+            {product.name}
+          </Link>
+        </h3>
         <p className="mt-1 line-clamp-2 text-sm text-cream-muted max-sm:hidden">{product.tagline}</p>
         <p className="mt-2 text-xs text-cream-muted/80">{typeLabels.join(" · ")}</p>
 

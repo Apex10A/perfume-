@@ -59,8 +59,9 @@ export const brand = {
 export type Brand = typeof brand;
 
 /** In-page navigation. Anchors match section ids on the home page. */
+/** Main navigation. Root-relative so the links also work from product pages. */
 export const nav = [
-  { href: "#collection", label: "Collection" },
-  { href: "#quiz", label: "Find your scent" },
-  { href: "#discovery", label: "Discovery set" },
+  { href: "/#collection", label: "Collection" },
+  { href: "/#quiz", label: "Find your scent" },
+  { href: "/#discovery", label: "Discovery set" },
 ] as const;

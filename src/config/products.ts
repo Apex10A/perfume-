@@ -312,3 +312,13 @@ export const productTypeLabels: Record<ProductType, string> = {
   oil: "Perfume oil",
   mist: "Body mist",
 };
+
+/** Scent pyramid layer labels, in reveal order (top → heart → base). */
+export const noteLayers = [
+  { key: "topNotes", label: "Top notes", hint: "The first impression, first 15 minutes" },
+  { key: "heartNotes", label: "Heart notes", hint: "The character, after about 30 minutes" },
+  { key: "baseNotes", label: "Base notes", hint: "What lingers on skin for hours" },
+] as const;
+
+/** Labels for the strength meter (index = strength - 1). */
+export const strengthLabels = ["Light", "Moderate", "Intense"] as const;
